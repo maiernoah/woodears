@@ -56,7 +56,7 @@ footer a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <form name="woodears-interest" method="POST" action="https://script.google.com/macros/s/AKfycbyxpxDjYRgr-BOBcLEqxvnv5wDR5jDVZXvXFEAyDSiCibFsQlCyrqRRKxW7JiGcytjF/exec" id="interest-form">
 <div hidden><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
 <label class="invite" for="email">Leave your email and we’ll write when the first pot is on, and where to find it.</label>
-<div class="fields"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="Your email address"><button type="submit">Tell me when it’s on</button></div>
+<div class="fields"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="Your email address"><button type="submit">Keep me posted</button></div>
 <p class="fine">We’ll only write with Woodears news.</p>
 <p id="status" class="status" role="status" aria-live="polite" hidden></p>
 </form>
@@ -78,7 +78,7 @@ form.addEventListener('submit',async event=>{
   done();
  }catch(err){
   status.hidden=false;status.textContent='That didn’t go through. Please try again in a moment.';
-  button.disabled=false;button.textContent='Tell me when it’s on';
+  button.disabled=false;button.textContent='Keep me posted';
  }
 });
 </script>
