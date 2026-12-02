@@ -26,6 +26,7 @@ h1{font:400 clamp(60px,12vw,104px)/.94 var(--serif);letter-spacing:-.065em;margi
 @media(min-width:680px){.mission span{display:block}}
 form{max-width:440px;margin:auto}
 .invite{display:block;font-size:14px;color:var(--muted);margin:0 0 10px;text-wrap:balance}
+.name{display:block;margin:0 0 8px}
 .fields{display:flex;gap:8px}
 input,button{font:inherit;border-radius:0;min-height:48px}
 input{flex:1;width:100%;min-width:0;background:#2a150d;color:var(--cream);border:1px solid #96765c;padding:10px 14px}
@@ -56,6 +57,7 @@ footer a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <form name="woodears-interest" method="POST" action="https://script.google.com/macros/s/AKfycbyxpxDjYRgr-BOBcLEqxvnv5wDR5jDVZXvXFEAyDSiCibFsQlCyrqRRKxW7JiGcytjF/exec" id="interest-form">
 <div hidden><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
 <label class="invite" for="email">Leave your email and we’ll write when the first pot is on, and where to find it.</label>
+<input id="name" class="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80" placeholder="Your name" aria-label="Your name">
 <div class="fields"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="Your email address"><button type="submit">Keep me posted</button></div>
 <p class="fine">We’ll only write with Woodears news.</p>
 <p id="status" class="status" role="status" aria-live="polite" hidden></p>
