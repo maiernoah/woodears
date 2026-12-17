@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#38190f">
-<meta name="description" content="Vietnamese food, coming soon to Durango, Colorado. Phở and bánh mì made fresh every week, and everyone is welcome. Leave your email for the opening date and location.">
+<meta name="description" content="Vietnamese food, coming soon to Durango, Colorado. Phở and bánh mì made fresh every week, and everyone is welcome. Leave your email or phone number for the opening date and location.">
 <meta property="og:title" content="Woodears · Vietnamese food in Durango, Colorado">
 <meta property="og:description" content="Phở and bánh mì made fresh every week, and everyone is welcome. Coming soon.">
 <meta property="og:url" content="https://woodears.org/">
@@ -41,7 +41,7 @@ h1{font:400 clamp(64px,15vw,112px)/.95 var(--serif);letter-spacing:-.028em;margi
 form{max-width:520px;margin:52px auto 0}
 .invite{font-size:14.5px;color:var(--muted);margin:0 0 16px;text-wrap:balance}
 .fields{display:grid;gap:12px;text-align:left}
-@media(min-width:600px){.fields{grid-template-columns:1fr 1fr}}
+@media(min-width:600px){.fields{grid-template-columns:1fr 1fr}.fields .wide{grid-column:1/-1}}
 .fields label{display:block;font:400 12.5px/1 var(--sans);letter-spacing:.04em;color:var(--muted);margin:0 0 7px}
 .fields label span{color:#bfae9f}
 input,button{font:inherit;border-radius:3px;min-height:50px;width:100%}
@@ -51,7 +51,7 @@ button:hover{filter:brightness(1.06)}
 button:disabled{opacity:.6;cursor:default;filter:none}
 input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-color:var(--blue)}
 button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.fine{font-size:12px;color:var(--muted);margin:14px 0 0}
+.fine{font-size:12px;color:var(--muted);margin:14px 0 0;text-wrap:balance}
 .status{font-size:14px;color:var(--blue);margin:12px 0 0}
 .thanks{font:400 clamp(19px,4.6vw,23px)/1.4 var(--serif);color:var(--blue);margin:52px 0 0}
 .thanks:focus{outline:none}
@@ -72,27 +72,38 @@ footer a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 <p class="mission"><span>The phở smells of charred ginger and will fog your glasses.</span> <span>The bánh mì crackles when you bite in.</span> <span>Both are made fresh every week, and everyone is welcome.</span></p>
 <form name="woodears-interest" method="POST" action="https://script.google.com/macros/s/AKfycbyxpxDjYRgr-BOBcLEqxvnv5wDR5jDVZXvXFEAyDSiCibFsQlCyrqRRKxW7JiGcytjF/exec" id="interest-form">
 <div hidden><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
-<p class="invite" id="invite">Leave your email and we’ll write when the first pot is on, and where to find it.</p>
+<p class="invite" id="invite">Leave your email or phone number, or both, and we’ll tell you when the first pot is on and where to find it.</p>
 <div class="fields">
-<div><label for="name">Your name <span>(optional)</span></label><input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80"></div>
-<div><label for="email">Your email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" aria-describedby="invite"></div>
+<div class="wide"><label for="name">Your name <span>(optional)</span></label><input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" maxlength="80"></div>
+<div><label for="email">Your email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="invite"></div>
+<div><label for="phone">Your phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="invite fine"></div>
 </div>
 <button type="submit">Keep me posted</button>
-<p class="fine">We’ll only write with Woodears news.</p>
+<p class="fine" id="fine">We’ll only write or text with Woodears news. Leaving a phone number means you’re okay with texts from us.</p>
 <p id="status" class="status" role="status" aria-live="polite" hidden></p>
 </form>
-<p id="thanks" class="thanks" tabindex="-1" hidden>You’re on the list. We’ll write when the first pot is on.</p>
+<p id="thanks" class="thanks" tabindex="-1" hidden>You’re on the list. We’ll be in touch when the first pot is on.</p>
 </main>
 <script>
 // Signups post to a Google Apps Script web app that appends rows to the "Woodears signups" Google Sheet.
+// Fields sent: name, email, phone. The script must read "phone" and handle rows that have no email.
 const form=document.getElementById('interest-form');
 const status=document.getElementById('status');
 const thanks=document.getElementById('thanks');
 const button=form.querySelector('button');
+const email=form.elements['email'];
+const phone=form.elements['phone'];
+function ask(message,field){status.hidden=false;status.textContent=message;field.focus();}
 function done(){form.hidden=true;thanks.hidden=false;thanks.focus();}
 form.addEventListener('submit',async event=>{
  event.preventDefault();
  if(form.elements['bot-field'].value){done();return;}
+ email.value=email.value.trim();phone.value=phone.value.trim();
+ if(!email.value&&!phone.value){ask('Leave an email or a phone number so we can reach you.',email);return;}
+ if(phone.value){
+  const digits=phone.value.replace(/\D/g,'').length;
+  if(digits<10||digits>15){ask('That phone number looks incomplete. Please include the area code.',phone);return;}
+ }
  button.disabled=true;button.textContent='Sending…';status.hidden=true;
  try{
   await fetch(form.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))});
